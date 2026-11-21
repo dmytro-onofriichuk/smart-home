@@ -1,0 +1,12 @@
+import { deriveHouseKey, seal, unseal, makeCommand } from '../docs/src/secure.js';
+import { execSync } from 'child_process';
+const H='9yub7aayg3lv';
+const py = JSON.parse(execSync('python3 py_side.py seal').toString());
+const { key, fingerprint } = await deriveHouseKey('test-passphrase-123', H);
+console.log('fp js', fingerprint, 'fp py', py.fp, fingerprint===py.fp ? 'MATCH':'DIFF');
+console.log('JS decrypted tele:', JSON.stringify(await unseal(key, `sh4/${H}/tele`, py.env)));
+console.log('wrong topic ->', await unseal(key, `sh4/${H}/evt`, py.env));
+const bad = await deriveHouseKey('wrong-passphrase', H);
+console.log('wrong key ->', await unseal(bad.key, `sh4/${H}/tele`, py.env));
+const cmd = await seal(key, `sh4/${H}/cmd`, makeCommand('arm', true));
+console.log(execSync('python3 py_side.py open', { input: cmd }).toString().trim());

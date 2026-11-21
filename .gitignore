@@ -1,0 +1,11 @@
+# Тимчасові та службові файли
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+# Ніколи не комітимо паролі та ключі
+*.key
+.env
+secrets*

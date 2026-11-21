@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src wss://broker.hivemq.com:8884; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Панель керування – Розумний Дім</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/app.bundle.js"></script>
+</head>
+<body class="app-body">
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><img class="logo" src="assets/img/logo.svg" alt=""> Розумний Дім</a>
+    <nav class="nav-links"><a href="index.html">Головна</a><a href="index.html#security">Безпека</a></nav>
+    <button class="btn small hidden" id="lockBtn" type="button">🔒 Заблокувати</button>
+  </div>
+</header>
+
+<!-- ВХІД -->
+<main id="loginView" class="login">
+  <div class="login-card">
+    <span class="eyebrow"><span class="dot"></span> Захищений доступ</span>
+    <h1>Вхід до панелі дому</h1>
+    <p class="muted">Введіть пароль власника. Він потрібен, щоб розшифрувати дані вашого дому прямо в браузері. Пароль нікуди не передається.</p>
+    <form id="loginForm" autocomplete="off">
+      <div class="row"><label for="houseId">Ідентифікатор дому</label><input id="houseId" maxlength="32" spellcheck="false"></div>
+      <div class="row"><label for="pass">Пароль власника</label><input id="pass" type="password" maxlength="64" autocomplete="current-password" placeholder="мінімум 8 символів"></div>
+      <div class="login-actions">
+        <button class="btn primary" type="submit" id="loginBtn">Увійти до живої системи</button>
+        <button class="btn" type="button" id="demoBtn">Демо-режим без пароля</button>
+      </div>
+      <div class="err" id="loginErr" role="alert"></div>
+    </form>
+    <p class="note">Жива система: запустіть вузол v4.0 у Wokwi і введіть той самий пароль у його Serial Monitor. Відбиток ключа на сайті й на вузлі має збігатися.</p>
+  </div>
+</main>
+
+<!-- ПАНЕЛЬ -->
+<main id="dashView" class="container hidden">
+  <div class="topbar">
+    <h1>Мій дім</h1>
+    <span class="badge info" id="modeBadge">LIVE</span>
+    <span class="badge" id="nodeBadge">вузол: …</span>
+    <span class="badge" id="netBadge">брокер: …</span>
+    <span class="spacer"></span>
+    <span class="badge" id="fpBadge" title="Відбиток ключа: має збігатися з тим, що показує вузол">ключ: —</span>
+  </div>
+  <div class="statusline" id="statusLine"><span>Оновлено: <b id="upd">—</b></span><span>Аптайм вузла: <b id="uptime">—</b></span><span>Wi-Fi: <b id="rssi">—</b></span></div>
+  <div class="alerts" id="alerts"></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Температура</div><div class="v" id="kT">—<small> °C</small></div><div class="s muted" id="kTs">&nbsp;</div></div>
+    <div class="kpi"><div class="k">Вологість</div><div class="v" id="kH">—<small> %</small></div><div class="s muted" id="kHs">&nbsp;</div></div>
+    <div class="kpi"><div class="k">Відчувається (HI)</div><div class="v" id="kHI">—<small> °C</small></div><div class="s muted" id="kHIs">&nbsp;</div></div>
+    <div class="kpi"><div class="k">Газ (MQ-2)</div><div class="v" id="kG">—<small> ppm</small></div><div class="s muted" id="kGs">&nbsp;</div></div>
+    <div class="kpi"><div class="k">Якість води (TDS)</div><div class="v" id="kW">—<small> ppm</small></div><div class="s muted" id="kWs">&nbsp;</div></div>
+    <div class="kpi"><div class="k">Акумулятор ДБЖ</div><div class="v" id="kB">—<small> %</small></div><div class="s muted" id="kBs">&nbsp;</div></div>
+  </div>
+
+  <div class="dash">
+    <section class="panel span-7">
+      <h2>План дому і території <span class="badge" id="planBadge">наживо</span></h2>
+      <svg class="plan-svg" viewBox="0 0 640 400" role="img" aria-label="План будинку з зонами">
+        <rect class="zone yard" id="zYard" x="6" y="6" width="628" height="388" rx="18"/>
+        <text x="24" y="34">Двір</text><text class="sub" x="24" y="52" id="tYard">—</text>
+        <circle class="lamp" id="lampYard" cx="590" cy="40" r="11"/><text class="sub" x="540" y="68">світло</text>
+        <g id="cam2Grp"><rect x="560" y="330" width="40" height="24" rx="5" fill="#2a3954"/><circle class="rec hidden" id="rec2" cx="606" cy="332" r="6"/><text class="sub" x="540" y="378">CAM2</text></g>
+        <rect class="zone" id="zKitchen" x="90" y="90" width="220" height="140" rx="10"/>
+        <text x="106" y="116">Кухня</text><text class="sub" x="106" y="136" id="tKitchen">—</text>
+        <g class="fan" id="fanIcon" transform="translate(262 186)"><circle r="18" fill="#22304a"/><path d="M0-14a6 6 0 0 1 6 6c0 4-6 8-6 8s-6-4-6-8a6 6 0 0 1 6-6zM0 14a6 6 0 0 1-6-6c0-4 6-8 6-8s6 4 6 8a6 6 0 0 1-6 6z" fill="#8bb8ff"/></g>
+        <rect class="zone" id="zLiving" x="310" y="90" width="240" height="140" rx="10"/>
+        <text x="326" y="116">Вітальня</text><text class="sub" x="326" y="136" id="tLiving">—</text>
+        <rect class="zone" id="zHall" x="90" y="230" width="170" height="110" rx="10"/>
+        <text x="106" y="256">Вхід / хол</text><text class="sub" x="106" y="276" id="tHall">—</text><text class="sub" x="106" y="294" id="tHall2">—</text>
+        <rect x="160" y="334" width="44" height="8" rx="3" fill="#8b97ab" id="doorBar"/>
+        <g><rect x="212" y="292" width="34" height="22" rx="5" fill="#2a3954"/><circle class="rec hidden" id="rec1" cx="250" cy="294" r="6"/><text class="sub" x="206" y="330">CAM1</text></g>
+        <rect class="zone" id="zBoiler" x="260" y="230" width="150" height="110" rx="10"/>
+        <text x="276" y="256">Котельня</text><text class="sub" x="276" y="276" id="tBoiler">—</text><text class="sub" x="276" y="294" id="tBoiler2">—</text>
+        <rect class="zone" id="zPower" x="410" y="230" width="140" height="110" rx="10"/>
+        <text x="426" y="256">Щитова</text><text class="sub" x="426" y="276" id="tPower">—</text>
+      </svg>
+    </section>
+
+    <section class="panel span-5">
+      <h2>Керування</h2>
+      <div class="controls">
+        <div class="ctl"><div><b>Режим клімату</b><small>AUTO – сам, MANUAL – ви</small></div>
+          <div class="seg" id="segMode"><button type="button" data-v="AUTO">AUTO</button><button type="button" data-v="MANUAL">MANUAL</button></div></div>
+        <div class="ctl"><div><b>Витяжка</b><small id="fanHint">доступно в MANUAL</small></div>
+          <div class="seg" id="segFan"><button type="button" data-v="1">Увімк</button><button type="button" data-v="0">Вимк</button></div></div>
+        <div class="ctl"><div><b>Комфорт (уставка)</b><small>за відчутною температурою, ±0,5 °C</small></div>
+          <div class="stepper"><button type="button" id="setDown" aria-label="Менше">−</button><span id="setVal">—</span><button type="button" id="setUp" aria-label="Більше">+</button></div></div>
+        <div class="ctl"><div><b>Охорона</b><small id="secHint">—</small></div>
+          <div class="seg" id="segArm"><button type="button" data-v="1">Поставити</button><button type="button" data-v="0">Зняти</button></div></div>
+        <div class="ctl"><div><b>Головний клапан води</b><small id="valveHint">—</small></div>
+          <div class="seg" id="segValve"><button type="button" data-v="open">Відкрити</button><button type="button" data-v="close">Закрити</button></div></div>
+        <div class="ctl"><div><b>Сирена</b><small>газову тривогу приглушити не можна</small></div>
+          <button class="btn small" type="button" id="silenceBtn">Тиша 60 с</button></div>
+      </div>
+    </section>
+
+    <section class="panel span-6"><h2>Клімат, °C</h2><canvas class="chart" id="chClimate"></canvas></section>
+    <section class="panel span-6"><h2>Вологість, %</h2><canvas class="chart" id="chHum"></canvas></section>
+    <section class="panel span-6"><h2>Газ, ppm</h2><canvas class="chart" id="chGas"></canvas></section>
+    <section class="panel span-6"><h2>Вода (TDS, ppm) і заряд ДБЖ (%)</h2><canvas class="chart" id="chWater"></canvas></section>
+
+    <section class="panel span-6">
+      <h2>Камери <span class="badge">емуляція кадру</span></h2>
+      <div class="cams">
+        <div class="cam"><canvas id="cam1"></canvas><span class="label">CAM1 · Вхід</span><span class="recb hidden" id="recb1">● REC</span></div>
+        <div class="cam"><canvas id="cam2"></canvas><span class="label">CAM2 · Двір</span><span class="recb hidden" id="recb2">● REC</span></div>
+      </div>
+      <p class="note">У симуляторі камер немає, тому кадр намальовано. Запис, події й час справжні: вони приходять від вузла.</p>
+    </section>
+
+    <section class="panel span-6">
+      <h2>Охорона і пульт <span class="badge" id="guardBadge">—</span></h2>
+      <div class="controls" id="secPanel">
+        <div class="ctl"><div><b>Вхідні двері</b><small>геркон, обрив = «відчинено»</small></div><span class="badge" id="bDoor">—</span></div>
+        <div class="ctl"><div><b>Рух у будинку</b><small>він же датчик присутності</small></div><span class="badge" id="bPir">—</span></div>
+        <div class="ctl"><div><b>Рух у дворі</b><small>вночі вмикає світло на 20 с</small></div><span class="badge" id="bYard">—</span></div>
+        <div class="ctl"><div><b>Пульт охоронної компанії</b><small>виклик через 30 с після тривоги</small></div><span class="badge" id="bGuard">—</span></div>
+      </div>
+    </section>
+
+    <section class="panel span-7">
+      <h2>Журнал подій <span class="badge" id="logCount">0</span></h2>
+      <div class="filters" id="logFilters">
+        <button class="chip" data-f="all">Усі</button><button class="chip" data-f="crit">Критичні</button>
+        <button class="chip" data-f="security">Охорона</button><button class="chip" data-f="camera">Камери</button>
+        <button class="chip" data-f="air">Повітря</button><button class="chip" data-f="water">Вода</button>
+        <button class="chip" data-f="power">Енергія</button><button class="chip" data-f="yard">Двір</button>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <section class="panel span-5 ai-panel">
+      <h2>ШІ-асистент дому <span class="badge info">локально</span></h2>
+      <div class="msgs" id="aiMsgs"></div>
+      <div class="chips" id="aiChips">
+        <button class="chip">Коротко: що сталося вдома?</button><button class="chip">Що було вночі?</button>
+        <button class="chip">Покажи події камер</button><button class="chip">Що порадиш?</button>
+      </div>
+      <form class="chat-input" id="aiForm" autocomplete="off">
+        <label class="sr-only" for="aiInput">Питання</label>
+        <input id="aiInput" maxlength="200" placeholder="Напишіть мені, наприклад: звіт по воді">
+        <button class="btn primary small" type="submit">Запитати</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box"><h3 id="modalTitle">Підтвердіть дію</h3><p id="modalText"></p>
+    <div class="row"><button class="btn small" type="button" id="modalNo">Скасувати</button><button class="btn small danger" type="button" id="modalYes">Підтвердити</button></div></div>
+</div>
+</body>
+</html>

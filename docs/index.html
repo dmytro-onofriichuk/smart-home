@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Розумний Дім: повітря, газ, вода, енергія, камери й охорона території з власним домашнім сервером і ШІ-аналітиком. Ваші дані лишаються вдома.">
+<title>Розумний Дім – дім, що береже себе сам</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/landing.bundle.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Розумний Дім – на початок">
+      <img class="logo" src="assets/img/logo.svg" alt=""> Розумний Дім
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Меню">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Можливості</a>
+      <a href="#how">Як це працює</a>
+      <a href="#ai">ШІ</a>
+      <a href="#security">Безпека</a>
+      <a href="#plans">Пакети</a>
+      <a href="#faq">Питання</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <a class="btn primary small" href="app.html">Панель керування</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ГЕРОЙ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Ваш дім – ваша маленька держава</span>
+        <h1>Дім, що <span class="grad">береже себе сам</span></h1>
+        <p class="lead">Повітря, газ, вода, світло, камери й охорона території в одній системі. Вона працює на вашому власному сервері, а ШІ стежить за всім 24/7 і пояснює людською мовою, що відбувається вдома.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Безкоштовна консультація</a>
+          <a class="btn" href="app.html">Подивитись живу панель →</a>
+        </div>
+        <div class="trust"><span>Дані не йдуть у чужі хмари</span><span>Працює без інтернету</span><span>Шифрування AES-256</span></div>
+      </div>
+
+      <div class="live-card" aria-label="Жива демонстрація системи">
+        <div class="live-head">
+          <b>Будинок · демо в реальному часі</b>
+          <span class="badge ok" id="heroState"><span class="dot"></span> Усе гаразд</span>
+        </div>
+        <div class="tiles">
+          <div class="tile"><div class="k">Температура</div><div class="v" id="hT">—<small> °C</small></div></div>
+          <div class="tile"><div class="k">Вологість</div><div class="v" id="hH">—<small> %</small></div></div>
+          <div class="tile"><div class="k">Газ (MQ-2)</div><div class="v" id="hG">—<small> ppm</small></div></div>
+          <div class="tile"><div class="k">Охорона</div><div class="v" id="hS">—</div></div>
+          <div class="tile"><div class="k">Вода</div><div class="v" id="hW">—</div></div>
+          <div class="tile"><div class="k">Живлення</div><div class="v" id="hE">—</div></div>
+        </div>
+        <canvas class="mini-chart" id="heroChart"></canvas>
+        <div class="ticker" id="heroTicker">Запускаємо демонстрацію…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦИФРИ -->
+  <section class="alt">
+    <div class="container stats">
+      <div class="stat reveal"><b>0</b><span>чужих хмар: відео й дані зберігаються на вашому сервері</span></div>
+      <div class="stat reveal"><b>&lt; 0,25 с</b><span>реакція на газ чи протікання, навіть без інтернету</span></div>
+      <div class="stat reveal"><b>24/7</b><span>охорона території й пряме сповіщення пульту охорони</span></div>
+      <div class="stat reveal"><b>AES-256</b><span>наскрізне шифрування кожного повідомлення й команди</span></div>
+    </div>
+  </section>
+
+  <!-- МОЖЛИВОСТІ -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Можливості</span>
+        <h2>Усе, що важливо для дому, під одним наглядом</h2>
+        <p>Модульна система: починаєте з того, що потрібно зараз, і додаєте модулі пізніше без переробок.</p>
+      </div>
+      <div class="grid c4">
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></div>
+          <h3>Повітря й газ</h3>
+          <p>Датчики газу й диму, температури та вологості. Витяжка й заслінка вмикаються самі.</p>
+          <ul><li>витік газу – сирена за частку секунди</li><li>«відчутна» температура (Heat Index)</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon blue"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></div>
+          <h3>Вода й фільтри</h3>
+          <p>Датчики протікання перекривають воду на вводі. Якість води після фільтра під контролем.</p>
+          <ul><li>автоматичний клапан</li><li>нагадування про заміну картриджа</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon orange"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3>Енергія і ДБЖ</h3>
+          <p>Контроль мережі 220 В і безперебійника. При відключенні – розумна економія заряду.</p>
+          <ul><li>сповіщення про відключення</li><li>другорядне вимикається першим</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon violet"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg></div>
+          <h3>Камери</h3>
+          <p>Камери на вході, у дворі й по периметру. Запис стартує за подією, а не крутиться дарма.</p>
+          <ul><li>перегляд з будь-якого місця</li><li>ШІ відрізняє людину від кота</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon red"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Охорона території</h3>
+          <p>Датчики руху в домі й на ділянці, геркони дверей, сирена, нічне освітлення двору.</p>
+          <ul><li>постановка з телефона чи кнопкою</li><li>обрив дроту = тривога</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon orange"><svg viewBox="0 0 24 24"><path d="M5 19a7 7 0 1 1 14 0"/><path d="M12 12V3M8 6l4-3 4 3"/><circle cx="12" cy="19" r="2"/></svg></div>
+          <h3>Зв’язок з охороною</h3>
+          <p>Якщо тривогу не скасовано за 30 секунд, система сама викликає пульт охоронної компанії.</p>
+          <ul><li>сповіщення всім власникам</li><li>журнал з точним часом</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon blue"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg></div>
+          <h3>Власний міні-сервер</h3>
+          <p>Компактний сервер стоїть у вас вдома чи в іншому місці, яке ви оберете. Ніяких абонплат хмарам.</p>
+          <ul><li>кілька власників, кожен зі своїм ключем</li><li>працює й без інтернету</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 2 7.5V17a4 4 0 0 1-8 0 4 4 0 0 1-6-4 4 4 0 0 1 2-3.5V7a4 4 0 0 1 6-3.5"/><path d="M12 7v14"/></svg></div>
+          <h3>ШІ-аналітик</h3>
+          <p>Питаєте звичайними словами: «що сталося вночі?», і отримуєте короткий зрозумілий звіт.</p>
+          <ul><li>виявлення аномалій</li><li>поради й нагадування</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЯК ЦЕ ПРАЦЮЄ -->
+  <section id="how" class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Як це працює</span>
+        <h2>Три рівні, кожен страхує інший</h2>
+        <p>Датчики передають дані на вузол-хаб. Хаб сам приймає термінові рішення, а домашній сервер зберігає історію, аналізує її за допомогою ШІ й дає вам доступ із будь-якої точки світу.</p>
+      </div>
+      <div class="arch reveal">
+        <svg viewBox="0 0 1100 360" role="img" aria-label="Схема: датчики, вузол-хаб, домашній сервер, застосунок власника">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8b97ab"/></marker>
+          </defs>
+          <g font-size="15">
+            <rect x="20" y="30" width="240" height="300" rx="18" fill="#182131" stroke="#2e6bb8"/>
+            <text x="140" y="62" text-anchor="middle" fill="#4ea8ff" font-weight="700">1. Датчики</text>
+            <g fill="#c3ccda" font-size="14">
+              <text x="44" y="100">• газ, дим, температура</text><text x="44" y="128">• вологість, присутність</text>
+              <text x="44" y="156">• протікання, якість води</text><text x="44" y="184">• мережа 220 В, ДБЖ</text>
+              <text x="44" y="212">• рух у домі й у дворі</text><text x="44" y="240">• геркони дверей</text>
+              <text x="44" y="268">• освітленість, камери</text><text x="44" y="296">• клапан, витяжка, сирена</text>
+            </g>
+            <rect x="330" y="80" width="240" height="200" rx="18" fill="#152a22" stroke="#2ee6a6"/>
+            <text x="450" y="112" text-anchor="middle" fill="#2ee6a6" font-weight="700">2. Вузол-хаб</text>
+            <g fill="#c3ccda" font-size="14" text-anchor="middle">
+              <text x="450" y="146">рішення за мілісекунди</text><text x="450" y="172">працює без інтернету</text>
+              <text x="450" y="198">fail-safe: збій = безпечно</text><text x="450" y="224">шифрує все AES-256</text>
+              <text x="450" y="250">ESP32 · Wi-Fi · MQTT</text>
+            </g>
+            <rect x="640" y="80" width="230" height="200" rx="18" fill="#221a33" stroke="#a78bfa"/>
+            <text x="755" y="112" text-anchor="middle" fill="#a78bfa" font-weight="700">3. Домашній сервер</text>
+            <g fill="#c3ccda" font-size="14" text-anchor="middle">
+              <text x="755" y="146">історія і відеоархів</text><text x="755" y="172">ШІ: аномалії, відео</text>
+              <text x="755" y="198">мовний асистент</text><text x="755" y="224">пульт охорони</text>
+              <text x="755" y="250">у вас удома</text>
+            </g>
+            <rect x="930" y="110" width="150" height="140" rx="18" fill="#2a2012" stroke="#ff9f43"/>
+            <text x="1005" y="142" text-anchor="middle" fill="#ff9f43" font-weight="700">Ви</text>
+            <g fill="#c3ccda" font-size="14" text-anchor="middle"><text x="1005" y="176">сайт-панель</text><text x="1005" y="202">сповіщення</text><text x="1005" y="228">з будь-де</text></g>
+            <g stroke="#8b97ab" stroke-width="2" marker-end="url(#ar)" fill="none">
+              <path d="M262 180H326"/><path d="M572 165H636"/><path d="M636 200H572"/><path d="M872 180H926"/>
+            </g>
+            <g fill="#8b97ab" font-size="12" text-anchor="middle">
+              <text x="294" y="170">дроти</text><text x="604" y="155">MQTT</text><text x="604" y="222">команди</text><text x="899" y="170">VPN</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><b>Огляд</b><span>Приїжджаємо, оглядаємо будинок і ділянку, складаємо план датчиків.</span></div>
+        <div class="step reveal"><b>Монтаж</b><span>Ставимо датчики, хаби й сервер. Охайно, без зайвих дротів на виду.</span></div>
+        <div class="step reveal"><b>Налаштування</b><span>Видаємо ключі доступу власникам і навчаємо користуватися панеллю.</span></div>
+        <div class="step reveal"><b>Підтримка</b><span>Оновлення, нові модулі, допомога. Система росте разом з вами.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШІ -->
+  <section id="ai">
+    <div class="container ai-wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Штучний інтелект</span>
+        <h2>Просто запитайте свій дім</h2>
+        <p>ШІ-аналітик читає журнал подій, показники датчиків і камери, а потім відповідає коротко й по суті. Він помічає те, що людина пропустить: повільне протікання вночі, рух у дворі в нетиповий час, засмічення фільтра.</p>
+        <p class="note">Спробуйте праворуч: це живий аналітик, він працює на демо-даних прямо у вашому браузері.</p>
+      </div>
+      <div class="chat reveal" id="aiDemo">
+        <div class="msgs" id="aiMsgs"></div>
+        <div class="chips" id="aiChips">
+          <button class="chip">Коротко: що сталося вдома?</button>
+          <button class="chip">Що було вночі?</button>
+          <button class="chip">Покажи події камер</button>
+          <button class="chip">Що порадиш?</button>
+        </div>
+        <form class="chat-input" id="aiForm" autocomplete="off">
+          <label class="sr-only" for="aiInput">Ваше питання</label>
+          <input id="aiInput" maxlength="200" placeholder="Напишіть питання про дім…">
+          <button class="btn primary small" type="submit">Запитати</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЕЗПЕКА -->
+  <section id="security" class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Надійність</span>
+        <h2>Безпека закладена в архітектуру, а не в рекламу</h2>
+        <p>Система, яка охороняє дім, сама має бути неприступною. Ось як ми цього досягаємо.</p>
+      </div>
+      <div class="sec-list">
+        <div class="sec-item reveal"><div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><b>Наскрізне шифрування AES-256-GCM</b><span>Кожне повідомлення шифрується ще на вузлі. Навіть сервер-посередник бачить лише шифр.</span></div></div>
+        <div class="sec-item reveal"><div class="icon blue"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg></div><div><b>Ключ лише у власника</b><span>Пароль ніде не зберігається. Ключ виводиться з нього алгоритмом PBKDF2 і живе тільки в пам’яті.</span></div></div>
+        <div class="sec-item reveal"><div class="icon violet"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div><div><b>Захист від повтору команд</b><span>Кожна команда має час і одноразовий номер. Перехоплену команду неможливо «програти» знову.</span></div></div>
+        <div class="sec-item reveal"><div class="icon orange"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><div><b>Fail-safe логіка</b><span>Обрив датчика – це тривога, а не «норма». Газ відкриває витяжку навіть у ручному режимі.</span></div></div>
+        <div class="sec-item reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg></div><div><b>Працює без інтернету</b><span>Критичні рішення ухвалює вузол на місці. Інтернет потрібен лише для віддаленого перегляду.</span></div></div>
+        <div class="sec-item reveal"><div class="icon red"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div><div><b>Сайт без сторонніх скриптів</b><span>Жодних трекерів і чужих бібліотек. Сувора політика безпеки контенту (CSP) блокує все зайве.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПАКЕТИ -->
+  <section id="plans">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Пакети</span>
+        <h2>Оберіть старт, а розширити можна будь-коли</h2>
+        <p>Точну вартість рахуємо після безкоштовного огляду: вона залежить від площі, кількості зон і обладнання.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Старт</h3><div class="for">Квартира або будинок, перший крок до безпеки</div>
+          <div class="price">Розрахунок після огляду</div>
+          <ul><li>газ, дим, температура, вологість</li><li>датчики протікання + клапан</li><li>сирена й сповіщення</li><li>панель керування онлайн</li></ul>
+          <a class="btn" href="#contact" data-plan="Старт">Обрати «Старт»</a>
+        </div>
+        <div class="plan featured reveal">
+          <h3>Дім</h3><div class="for">Приватний будинок під повним наглядом</div>
+          <div class="price">Розрахунок після огляду</div>
+          <ul><li>усе з пакета «Старт»</li><li>охорона: рух, геркони, сирена</li><li>2–4 камери із записом за подією</li><li>ДБЖ і контроль живлення</li><li>фільтри й якість води</li><li>ШІ-аналітик</li></ul>
+          <a class="btn primary" href="#contact" data-plan="Дім">Обрати «Дім»</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Садиба</h3><div class="for">Велика ділянка, кілька будівель і власників</div>
+          <div class="price">Розрахунок після огляду</div>
+          <ul><li>усе з пакета «Дім»</li><li>периметр і датчики на ділянці</li><li>камери по всій території</li><li>власний сервер з ШІ та архівом</li><li>зв’язок з пультом охорони</li><li>доступ для кількох власників</li></ul>
+          <a class="btn" href="#contact" data-plan="Садиба">Обрати «Садиба»</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ІСТОРІЯ -->
+  <section class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Як ми росли</span>
+        <h2>Від одного датчика до системи, що охороняє будинок</h2>
+        <p>Проєкт пройшов шлях інженерної розробки: кожна версія перевірена в симуляції, кожне рішення обґрунтоване.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl done reveal"><div class="ver">v1.0<small>готово</small></div><div><b>Модуль повітря кухні.</b> <span class="muted">Газ, температура, вологість, fail-safe при обриві датчика.</span></div></div>
+        <div class="tl done reveal"><div class="ver">v2.1<small>готово</small></div><div><b>Розумний модуль.</b> <span class="muted">Дисплей, витяжка, датчик присутності, гістерезис.</span></div></div>
+        <div class="tl done reveal"><div class="ver">v3.0<small>готово</small></div><div><b>Центральний хаб.</b> <span class="muted">Режими авто/ручний, охорона, камери, двір, вода, неблокуюча архітектура.</span></div></div>
+        <div class="tl now reveal"><div class="ver">v4.0<small>зараз</small></div><div><b>Онлайн-система.</b> <span class="muted">Wi-Fi, шифрований зв’язок, ДБЖ, пульт охорони, ця панель і ШІ-аналітик.</span></div></div>
+        <div class="tl next reveal"><div class="ver">v5.0<small>далі</small></div><div><b>Сервер з ШІ.</b> <span class="muted">Відеоаналітика, мовний асистент, мобільний застосунок, кілька будинків.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal"><span class="kicker">Питання</span><h2>Часті запитання</h2></div>
+      <details class="reveal"><summary>Що буде, якщо зникне інтернет?</summary><p>Нічого страшного. Захист від газу, протікання й проникнення працює на вузлі-хабі прямо в будинку. Без інтернету ви тимчасово не бачите дім віддалено, але сам дім себе береже.</p></details>
+      <details class="reveal"><summary>А якщо зникне світло?</summary><p>Хаб і сервер живляться від ДБЖ. Система одразу повідомить про відключення, а при низькому заряді вимкне другорядне (світло двору, комфорт-режими), щоб охорона й датчики протрималися довше.</p></details>
+      <details class="reveal"><summary>Де зберігаються відео й дані?</summary><p>На вашому власному сервері: удома або в місці, яке оберете ви. Ми не продаємо доступ до ваших камер і не тримаємо їх у чужих хмарах.</p></details>
+      <details class="reveal"><summary>Чи можуть кілька людей дивитися систему?</summary><p>Так. Кожен власник отримує свій ключ доступу, і доступ будь-кого можна відкликати окремо.</p></details>
+      <details class="reveal"><summary>Як працює ШІ і чи бачить він мої камери?</summary><p>ШІ працює на вашому сервері, а не в інтернеті. Він аналізує журнал подій і кадри камер локально й відповідає на ваші питання. Назовні ваші дані не йдуть.</p></details>
+      <details class="reveal"><summary>Чи можна почати з малого?</summary><p>Так. Можна почати з пакета «Старт» (газ і вода) і додавати охорону, камери чи ДБЖ поступово. Архітектура модульна, нічого переробляти не доведеться.</p></details>
+    </div>
+  </section>
+
+  <!-- КОНТАКТИ -->
+  <section id="contact" class="alt">
+    <div class="container">
+      <div class="section-head reveal"><span class="kicker">Контакти</span><h2>Розкажіть про свій дім</h2><p>Заповніть коротку форму. Ми сформуємо заявку, яку ви надішлете нам у зручний месенджер.</p></div>
+      <div class="contact-box">
+        <form id="leadForm" class="form-grid reveal" autocomplete="on" novalidate>
+          <div><label for="fName">Ім’я</label><input id="fName" name="name" maxlength="60" required></div>
+          <div><label for="fPhone">Телефон</label><input id="fPhone" name="tel" type="tel" maxlength="20" placeholder="+380…" required></div>
+          <div><label for="fType">Об’єкт</label>
+            <select id="fType"><option>Приватний будинок</option><option>Квартира</option><option>Садиба / кілька будівель</option><option>Комерційне приміщення</option></select></div>
+          <div><label for="fPlan">Пакет</label>
+            <select id="fPlan"><option>Ще не знаю</option><option>Старт</option><option>Дім</option><option>Садиба</option></select></div>
+          <div class="full"><label for="fMsg">Що для вас найважливіше?</label><textarea id="fMsg" rows="4" maxlength="600" placeholder="Наприклад: камери у дворі, захист від протікання, контроль котла…"></textarea></div>
+          <div class="full"><button class="btn primary" type="submit">Сформувати заявку</button>
+            <p class="note">Форма не відправляє дані на сторонні сервери: заявка формується у вашому браузері, ви копіюєте її й надсилаєте нам самі.</p>
+            <div id="leadResult" class="result hidden"></div>
+            <button class="btn small hidden" type="button" id="leadCopy">Скопіювати заявку</button></div>
+        </form>
+        <div class="contact-info reveal">
+          <div class="card"><b>Telegram</b><p id="cTelegram">@your_telegram</p></div>
+          <div class="card"><b>Телефон</b><p id="cPhone">+380 XX XXX XX XX</p></div>
+          <div class="card"><b>Email</b><p id="cEmail">hello@example.com</p></div>
+          <div class="card"><b>Регіон роботи</b><p>Тернопіль і область, виїзд по Україні за домовленістю</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> Розумний Дім. Інженерний проєкт, розроблений з використанням ШІ.</span>
+    <span><a href="app.html">Панель керування</a> · <a href="#security">Безпека</a></span>
+  </div>
+</footer>
+</body>
+</html>
